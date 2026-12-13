@@ -3,6 +3,8 @@ name: Build Android APK
 on:
   push:
     branches: [ main, master ]
+    paths-ignore:
+      - '**.apk'
   workflow_dispatch:
 
 jobs:
@@ -32,3 +34,16 @@ jobs:
         with:
           name: houshnegar-debug-apk
           path: app/build/outputs/apk/debug/*.apk
+
+      - name: Build Signed Release APK
+        env:
+          KEYSTORE_PATH: ${{ github.workspace }}/my-upload-key.jks
+          STORE_PASSWORD: houshnegar2026
+          KEY_PASSWORD: houshnegar2026
+        run: ./gradlew assembleRelease
+
+      - name: Upload Release APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: houshnegar-release-apk
+          path: app/build/outputs/apk/release/*.apk
