@@ -1,0 +1,6 @@
+{
+  "name": "هوش‌نگار",
+  "description": "دستیار هوشمند همه‌کاره متصل به جمنای با قابلیت گفتگو، تحلیل تصویر، صوت و ابزارهای تخصصی",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
